@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cream: #ebe8e2;
+  --color-surface: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #4a4a4a;
+  --color-ink-faint: #6b6b6b;
+  --color-navy: #1e3a5f;
+  --color-navy-deep: #152a45;
+  --color-rouille: #b03a2e;
+  --color-amber: #c47a1e;
+  --color-brand: #4a90e2;
+  --color-vert: #2f7d4f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  /* Carte blanche sur fond crème, léger relief intérieur. */
+  .carte {
+    @apply rounded-3xl bg-surface p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_1px_2px_rgba(26,26,26,0.04)];
+  }
+  /* Labels de colonnes, filtres, eyebrows. */
+  .petites-capitales {
+    @apply text-[0.6875rem] font-semibold tracking-[0.12em] text-ink-faint uppercase;
+  }
+  .champ {
+    @apply w-full rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/15 disabled:cursor-not-allowed disabled:bg-cream/40 disabled:text-ink-faint;
+  }
+  .bouton-primaire {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-black disabled:cursor-not-allowed disabled:bg-ink/30;
+  }
+  .pastille {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-cream font-sans text-ink antialiased;
 }

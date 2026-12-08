@@ -1,0 +1,1158 @@
+{
+  "id": "74b67ef2-5062-4f63-ae71-a5f4cc16d10a",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.bulletin": {
+      "name": "bulletin",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_import": {
+          "name": "id_import",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id_employe": {
+          "name": "id_employe",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id_entreprise_cliente": {
+          "name": "id_entreprise_cliente",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periode": {
+          "name": "periode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periode_debut": {
+          "name": "periode_debut",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periode_fin": {
+          "name": "periode_fin",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cycle_source": {
+          "name": "cycle_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_paiement": {
+          "name": "date_paiement",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mode_paiement": {
+          "name": "mode_paiement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_sortie": {
+          "name": "date_sortie",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "employe_fige": {
+          "name": "employe_fige",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_brut": {
+          "name": "total_brut",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_retenues_salariales": {
+          "name": "total_retenues_salariales",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_retenues_patronales": {
+          "name": "total_retenues_patronales",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_autres_retenues": {
+          "name": "total_autres_retenues",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "net_a_payer": {
+          "name": "net_a_payer",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valeurs_brutes": {
+          "name": "valeurs_brutes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ligne_excel": {
+          "name": "ligne_excel",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pdf_chemin": {
+          "name": "pdf_chemin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pdf_genere_le": {
+          "name": "pdf_genere_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "bulletin_client_employe_periode_unique": {
+          "name": "bulletin_client_employe_periode_unique",
+          "columns": [
+            {
+              "expression": "id_entreprise_cliente",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id_employe",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "periode",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "bulletin_client_periode_idx": {
+          "name": "bulletin_client_periode_idx",
+          "columns": [
+            {
+              "expression": "id_entreprise_cliente",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "periode",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "bulletin_id_import_import_id_fk": {
+          "name": "bulletin_id_import_import_id_fk",
+          "tableFrom": "bulletin",
+          "tableTo": "import",
+          "columnsFrom": [
+            "id_import"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "bulletin_id_employe_employe_id_fk": {
+          "name": "bulletin_id_employe_employe_id_fk",
+          "tableFrom": "bulletin",
+          "tableTo": "employe",
+          "columnsFrom": [
+            "id_employe"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "bulletin_id_entreprise_cliente_entreprise_cliente_id_fk": {
+          "name": "bulletin_id_entreprise_cliente_entreprise_cliente_id_fk",
+          "tableFrom": "bulletin",
+          "tableTo": "entreprise_cliente",
+          "columnsFrom": [
+            "id_entreprise_cliente"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "bulletin_net_positif": {
+          "name": "bulletin_net_positif",
+          "value": "\"bulletin\".\"net_a_payer\" >= 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.bulletin_ligne": {
+      "name": "bulletin_ligne",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_bulletin": {
+          "name": "id_bulletin",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "section": {
+          "name": "section",
+          "type": "section_ligne",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ordre": {
+          "name": "ordre",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "libelle": {
+          "name": "libelle",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base": {
+          "name": "base",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "taux": {
+          "name": "taux",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "montant": {
+          "name": "montant",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "bulletin_ligne_ordre_unique": {
+          "name": "bulletin_ligne_ordre_unique",
+          "columns": [
+            {
+              "expression": "id_bulletin",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "section",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ordre",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "bulletin_ligne_id_bulletin_bulletin_id_fk": {
+          "name": "bulletin_ligne_id_bulletin_bulletin_id_fk",
+          "tableFrom": "bulletin_ligne",
+          "tableTo": "bulletin",
+          "columnsFrom": [
+            "id_bulletin"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.employe": {
+      "name": "employe",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_entreprise_cliente": {
+          "name": "id_entreprise_cliente",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matricule": {
+          "name": "matricule",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matricule_normalise": {
+          "name": "matricule_normalise",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "poste": {
+          "name": "poste",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categorie": {
+          "name": "categorie",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "echelon": {
+          "name": "echelon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_embauche": {
+          "name": "date_embauche",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cnps_numero": {
+          "name": "cnps_numero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sit_fam": {
+          "name": "sit_fam",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nb_enfants": {
+          "name": "nb_enfants",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "whatsapp": {
+          "name": "whatsapp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_employe",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'a_valider'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "employe_client_matricule_unique": {
+          "name": "employe_client_matricule_unique",
+          "columns": [
+            {
+              "expression": "id_entreprise_cliente",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "matricule_normalise",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "employe_id_entreprise_cliente_entreprise_cliente_id_fk": {
+          "name": "employe_id_entreprise_cliente_entreprise_cliente_id_fk",
+          "tableFrom": "employe",
+          "tableTo": "entreprise_cliente",
+          "columnsFrom": [
+            "id_entreprise_cliente"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "employe_nb_enfants_positif": {
+          "name": "employe_nb_enfants_positif",
+          "value": "\"employe\".\"nb_enfants\" is null or \"employe\".\"nb_enfants\" >= 0"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.entreprise_cliente": {
+      "name": "entreprise_cliente",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_actif",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'actif'"
+        },
+        "contact_rh_nom": {
+          "name": "contact_rh_nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contact_rh_email": {
+          "name": "contact_rh_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "taux_at_affiche": {
+          "name": "taux_at_affiche",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "entreprise_cliente_code_unique": {
+          "name": "entreprise_cliente_code_unique",
+          "columns": [
+            {
+              "expression": "upper(\"code\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "entreprise_cliente_code_format": {
+          "name": "entreprise_cliente_code_format",
+          "value": "\"entreprise_cliente\".\"code\" ~ '^[A-Za-z0-9_-]{2,20}$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.envoi": {
+      "name": "envoi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_bulletin": {
+          "name": "id_bulletin",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canal": {
+          "name": "canal",
+          "type": "canal_envoi",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_envoi",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'en_attente'"
+        },
+        "tentative": {
+          "name": "tentative",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "fournisseur_message_id": {
+          "name": "fournisseur_message_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "erreur": {
+          "name": "erreur",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "declenche_par": {
+          "name": "declenche_par",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "envoi_bulletin_idx": {
+          "name": "envoi_bulletin_idx",
+          "columns": [
+            {
+              "expression": "id_bulletin",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "canal",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "envoi_id_bulletin_bulletin_id_fk": {
+          "name": "envoi_id_bulletin_bulletin_id_fk",
+          "tableFrom": "envoi",
+          "tableTo": "bulletin",
+          "columnsFrom": [
+            "id_bulletin"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "envoi_declenche_par_users_id_fk": {
+          "name": "envoi_declenche_par_users_id_fk",
+          "tableFrom": "envoi",
+          "tableTo": "users",
+          "schemaTo": "auth",
+          "columnsFrom": [
+            "declenche_par"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "envoi_statut_par_canal": {
+          "name": "envoi_statut_par_canal",
+          "value": "(\"envoi\".\"canal\" = 'email' and \"envoi\".\"statut\" in ('en_attente','envoye','echec','rejete'))\n       or (\"envoi\".\"canal\" = 'whatsapp' and \"envoi\".\"statut\" in ('en_attente','envoye','livre','lu','echec'))"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.import": {
+      "name": "import",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_entreprise_cliente": {
+          "name": "id_entreprise_cliente",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fichier_nom": {
+          "name": "fichier_nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fichier_sha256": {
+          "name": "fichier_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fichier_chemin": {
+          "name": "fichier_chemin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "feuille": {
+          "name": "feuille",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periode": {
+          "name": "periode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_paiement_saisie": {
+          "name": "date_paiement_saisie",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mode_paiement_saisi": {
+          "name": "mode_paiement_saisi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "importe_par": {
+          "name": "importe_par",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_lignes": {
+          "name": "nb_lignes",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_valides": {
+          "name": "nb_valides",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_rejetees": {
+          "name": "nb_rejetees",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avertissements": {
+          "name": "avertissements",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "statut": {
+          "name": "statut",
+          "type": "statut_import",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'apercu'"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "import_client_periode_idx": {
+          "name": "import_client_periode_idx",
+          "columns": [
+            {
+              "expression": "id_entreprise_cliente",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "periode",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_id_entreprise_cliente_entreprise_cliente_id_fk": {
+          "name": "import_id_entreprise_cliente_entreprise_cliente_id_fk",
+          "tableFrom": "import",
+          "tableTo": "entreprise_cliente",
+          "columnsFrom": [
+            "id_entreprise_cliente"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "import_importe_par_users_id_fk": {
+          "name": "import_importe_par_users_id_fk",
+          "tableFrom": "import",
+          "tableTo": "users",
+          "schemaTo": "auth",
+          "columnsFrom": [
+            "importe_par"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "import_periode_format": {
+          "name": "import_periode_format",
+          "value": "\"import\".\"periode\" ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'"
+        }
+      },
+      "isRLSEnabled": true
+    },
+    "public.import_rejet": {
+      "name": "import_rejet",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "id_import": {
+          "name": "id_import",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ligne_excel": {
+          "name": "ligne_excel",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matricule": {
+          "name": "matricule",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motifs": {
+          "name": "motifs",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "import_rejet_import_idx": {
+          "name": "import_rejet_import_idx",
+          "columns": [
+            {
+              "expression": "id_import",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_rejet_id_import_import_id_fk": {
+          "name": "import_rejet_id_import_import_id_fk",
+          "tableFrom": "import_rejet",
+          "tableTo": "import",
+          "columnsFrom": [
+            "id_import"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": true
+    },
+    "public.parametre_itm": {
+      "name": "parametre_itm",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true,
+          "default": 1
+        },
+        "raison_sociale": {
+          "name": "raison_sociale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ville": {
+          "name": "ville",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nui": {
+          "name": "nui",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cnps_employeur": {
+          "name": "cnps_employeur",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "logo_chemin": {
+          "name": "logo_chemin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "taux_affiches": {
+          "name": "taux_affiches",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{\"irpp\":\"-\",\"cac\":\"10%\",\"tdl\":\"\",\"cfc_salariale\":\"1%\",\"rav\":\"\",\"pv_salariale\":\"4,2%\",\"cfc_patronale\":\"1,50%\",\"fne\":\"1%\",\"af_patronale\":\"7%\",\"pv_patronale\":\"4,2%\"}'::jsonb"
+        },
+        "cree_le": {
+          "name": "cree_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "maj_le": {
+          "name": "maj_le",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "parametre_itm_ligne_unique": {
+          "name": "parametre_itm_ligne_unique",
+          "value": "\"parametre_itm\".\"id\" = 1"
+        }
+      },
+      "isRLSEnabled": true
+    }
+  },
+  "enums": {
+    "public.canal_envoi": {
+      "name": "canal_envoi",
+      "schema": "public",
+      "values": [
+        "email",
+        "whatsapp"
+      ]
+    },
+    "public.section_ligne": {
+      "name": "section_ligne",
+      "schema": "public",
+      "values": [
+        "gain",
+        "retenue_salariale",
+        "retenue_patronale",
+        "autre_retenue"
+      ]
+    },
+    "public.statut_actif": {
+      "name": "statut_actif",
+      "schema": "public",
+      "values": [
+        "actif",
+        "inactif"
+      ]
+    },
+    "public.statut_employe": {
+      "name": "statut_employe",
+      "schema": "public",
+      "values": [
+        "actif",
+        "inactif",
+        "a_valider"
+      ]
+    },
+    "public.statut_envoi": {
+      "name": "statut_envoi",
+      "schema": "public",
+      "values": [
+        "en_attente",
+        "envoye",
+        "livre",
+        "lu",
+        "echec",
+        "rejete"
+      ]
+    },
+    "public.statut_import": {
+      "name": "statut_import",
+      "schema": "public",
+      "values": [
+        "apercu",
+        "valide",
+        "genere",
+        "annule"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
